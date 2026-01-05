@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>重置密码</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 50px 20px; background-color: #f4f4f4; }
+        .card { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        h2 { color: #333; }
+        p { color: #666; margin-bottom: 30px; }
+        .btn {
+            display: inline-block;
+            background-color: #24b47e; /* Supabase 绿，或者你游戏的颜色 */
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>正在重置密码</h2>
+        <p>请点击下方按钮返回游戏并设置新密码。</p>
+        
+        <a id="deepLinkBtn" href="#" class="btn">打开游戏重置密码</a>
+    </div>
+
+    <script>
+        // 1. 获取 Supabase 传过来的 Hash (包含 access_token 等)
+        // 此时 URL 可能是 https://your-site.com/reset.html#access_token=xyz&...
+        const hash = window.location.hash;
+
+        // 2. 构造你的 App 协议链接
+        // 目标：patapata-unity-game://reset-password#access_token=xyz&...
+        const appScheme = "patapata-unity-game://reset-password";
+        const finalUrl = appScheme + hash;
+
+        // 3. 将按钮的链接设置为 App 链接
+        const btn = document.getElementById('deepLinkBtn');
+        btn.href = finalUrl;
+
+        // 4. (可选) 尝试自动点击。
+        // 在 Safari 里这行代码能自动生效，在 Chrome 里会被拦截，
+        // 但因为我们有了按钮，Chrome 用户被拦截后可以手动点按钮，问题解决！
+        window.location.href = finalUrl;
+    </script>
+</body>
+</html>
